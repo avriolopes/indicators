@@ -1,0 +1,45 @@
+{
+    "indicators": {
+        "macd": {
+            "turn_on": true,
+            "file_name": "macd",
+            "class_name": "MACDIndicator",
+            "args": {
+                "fast_period": 12,
+                "slow_period": 26,
+                "signal_period": 9
+            },
+            "signal_conditions": {
+                "buy": {
+                    "type": "cross_above",
+                    "value": "macd_signal"
+                },
+                "sell": {
+                    "type": "cross_below",
+                    "value": "macd_signal"
+                }
+            }
+        },
+        "stochrsi": {
+            "turn_on": true,
+            "file_name": "stoch_rsi",
+            "class_name": "StochRSIIndicator",
+            "args": {
+                "window": 14,
+                "smooth1": 3,
+                "smooth2": 3
+            },
+            "signal_conditions": {
+                "buy": {
+                    "type": "cross_above",
+                    "value": 0.2
+                },
+                "sell": {
+                    "type": "cross_below",
+                    "value": 0.8
+                }
+            }
+        }
+    }
+}
+
